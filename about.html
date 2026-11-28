@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us — SportHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="logo">Sport<span class="dot">Hub</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="collection.html" class="nav-link">Collection</a></li>
+      <li><a href="about.html" class="nav-link active">About</a></li>
+      <li><a href="delivery.html" class="nav-link">Delivery</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="cart.html" class="cart-link">Cart <span class="cart-badge" data-cart-badge>0</span></a>
+      <span data-auth-slot style="display:flex;align-items:center;gap:14px;"></span>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero" style="padding-top:60px;">
+    <div class="container">
+      <span class="eyebrow">// Our Story</span>
+      <h1 style="font-size:clamp(2.2rem,5vw,3.6rem);max-width:680px;">Started on a<br><span style="color:var(--orange);">local ground.</span> Built for every court.</h1>
+      <p class="lead">SportHub began as a small kit stall outside a district cricket ground. Today it's a full lineup of gear for six sports — still picked the same way: by players, for players.</p>
+    </div>
+    <div class="stripe"></div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">// Timeline</span>
+        <h2>How we got here</h2>
+        <div class="timeline" style="margin-top:26px;">
+          <div class="timeline-item">
+            <b>The Kit Stall</b>
+            <span>A single table of bats, balls and boots outside a local cricket ground.</span>
+          </div>
+          <div class="timeline-item">
+            <b>Expanding The Lineup</b>
+            <span>Football, basketball and volleyball gear added as demand grew across schools.</span>
+          </div>
+          <div class="timeline-item">
+            <b>Gym Gear Arrives</b>
+            <span>Dumbbells, bands and mats brought in for players training off-season.</span>
+          </div>
+          <div class="timeline-item">
+            <b>Online, Full Lineup</b>
+            <span>SportHub moves online with 20+ products across six sports and next-day delivery.</span>
+          </div>
+        </div>
+      </div>
+      <div class="scoreboard">
+        <div class="scoreboard-row"><span class="scoreboard-label">Sports Covered</span><span class="scoreboard-value">06</span></div>
+        <div class="scoreboard-row"><span class="scoreboard-label">Products Live</span><span class="scoreboard-value">20+</span></div>
+        <div class="scoreboard-row"><span class="scoreboard-label">Avg. Rating</span><span class="scoreboard-value">4.4 ★</span></div>
+        <div class="scoreboard-row"><span class="scoreboard-label">Home Base</span><span class="scoreboard-value">Madurai</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--bg-alt);">
+    <div class="container">
+      <div class="section-head">
+        <h2>What we stand for</h2>
+        <p>Three rules that decide what makes it onto the shelf.</p>
+      </div>
+      <div class="value-grid">
+        <div class="value-card">
+          <span class="num mono">01</span>
+          <h3 style="font-size:1.1rem;">Match-Tested</h3>
+          <p style="color:var(--muted);margin:0;">Every product is used in real training sessions before it's listed — no gear ships untested.</p>
+        </div>
+        <div class="value-card">
+          <span class="num mono">02</span>
+          <h3 style="font-size:1.1rem;">Fair Pricing</h3>
+          <p style="color:var(--muted);margin:0;">Club and school-level pricing, so a full team can gear up without breaking a budget.</p>
+        </div>
+        <div class="value-card">
+          <span class="num mono">03</span>
+          <h3 style="font-size:1.1rem;">One Player at a Time</h3>
+          <p style="color:var(--muted);margin:0;">We'd rather help one player find the right boot size than push a bestseller that doesn't fit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="text-align:center;">
+      <h2>Ready to gear up?</h2>
+      <p style="color:var(--muted);max-width:420px;margin:0 auto 24px;">Browse the full collection and find your sport's lineup.</p>
+      <a href="collection.html" class="btn">Shop Collection</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© <span data-year></span> SportHub. All rights reserved.</span>
+      <span>Static demo project — orders stored locally in your browser.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

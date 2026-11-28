@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Orders — SportHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="logo">Sport<span class="dot">Hub</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="collection.html" class="nav-link">Collection</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="delivery.html" class="nav-link">Delivery</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="cart.html" class="cart-link">Cart <span class="cart-badge" data-cart-badge>0</span></a>
+      <span data-auth-slot style="display:flex;align-items:center;gap:14px;"></span>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="section" style="padding-top:44px;">
+    <div class="container">
+      <span class="eyebrow">// Order Tracking</span>
+      <h1 style="font-size:clamp(2rem,4vw,3rem);margin-bottom:30px;">My Orders</h1>
+      <div id="orders-root"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© <span data-year></span> SportHub. All rights reserved.</span>
+      <span>Static demo project — orders stored locally in your browser.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script>
+  const root = document.getElementById("orders-root");
+
+  function render() {
+    const user = getCurrentUser();
+    if (!user) {
+      root.innerHTML = `
+        <div class="auth-wrap" style="min-height:auto;padding:20px 0;">
+          <div class="auth-card" style="text-align:center;">
+            <h2>Login venum</h2>
+            <p class="auth-sub">Unga orders paakanumna login pannunga.</p>
+            <a href="login.html?next=orders.html" class="btn btn-block">Login</a>
+          </div>
+        </div>`;
+      return;
+    }
+
+    const orders = getOrders();
+    if (!orders.length) {
+      root.innerHTML = `
+        <div class="empty-state">
+          <div class="cat-number">00</div>
+          <h3>Innum order edhuvum illa</h3>
+          <p>Collection page ku pogi first order podunga.</p>
+          <a href="collection.html" class="btn" style="margin-top:16px;">Browse Collection</a>
+        </div>`;
+      return;
+    }
+
+    root.innerHTML = orders.map(o => `
+      <div class="order-card">
+        <div class="order-head">
+          <div>
+            <span class="order-id mono">${o.id}</span>
+            <div style="color:var(--muted);font-size:0.82rem;margin-top:4px;">${new Date(o.date).toLocaleString("en-IN")}</div>
+          </div>
+          <span class="status-pill">${o.status}</span>
+        </div>
+        ${o.items.map(i => `
+          <div class="order-line"><span>${i.name} × ${i.qty}</span><span class="mono">${formatINR(i.price * i.qty)}</span></div>
+        `).join("")}
+        <div class="order-total mono">${formatINR(o.total)}</div>
+        <div style="color:var(--muted);font-size:0.82rem;margin-top:10px;">
+          Delivering to: ${o.address.fullname}, ${o.address.address}, ${o.address.city} - ${o.address.pincode}
+        </div>
+      </div>
+    `).join("");
+  }
+
+  render();
+</script>
+</body>
+</html>

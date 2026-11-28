@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delivery — SportHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="logo">Sport<span class="dot">Hub</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="collection.html" class="nav-link">Collection</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="delivery.html" class="nav-link active">Delivery</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="cart.html" class="cart-link">Cart <span class="cart-badge" data-cart-badge>0</span></a>
+      <span data-auth-slot style="display:flex;align-items:center;gap:14px;"></span>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="section" style="padding-top:44px;">
+    <div class="container">
+      <div class="step-track">
+        <span class="step-dot"><span class="mono">01</span> Cart</span>
+        <span class="step-sep"></span>
+        <span class="step-dot active"><span class="mono">02</span> Delivery</span>
+        <span class="step-sep"></span>
+        <span class="step-dot"><span class="mono">03</span> Confirmed</span>
+      </div>
+
+      <div id="delivery-root"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© <span data-year></span> SportHub. All rights reserved.</span>
+      <span>Static demo project — orders stored locally in your browser.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script>
+  const root = document.getElementById("delivery-root");
+
+  function renderForm() {
+    const user = getCurrentUser();
+
+    if (!user) {
+      root.innerHTML = `
+        <div class="auth-wrap" style="min-height:auto;padding:40px 0;">
+          <div class="auth-card" style="text-align:center;">
+            <h2>Login venum</h2>
+            <p class="auth-sub">Order place panna, mudhalla login pannunga.</p>
+            <a href="login.html?next=delivery.html" class="btn btn-block">Login to Continue</a>
+          </div>
+        </div>`;
+      return;
+    }
+
+    const items = cartWithDetails();
+    if (!items.length) {
+      root.innerHTML = `
+        <div class="empty-state">
+          <div class="cat-number">00</div>
+          <h3>Cart empty ah irukku</h3>
+          <p>Order place panna, mudhalla cart la products add pannunga.</p>
+          <a href="collection.html" class="btn" style="margin-top:16px;">Browse Collection</a>
+        </div>`;
+      return;
+    }
+
+    const total = cartTotal();
+    const shipping = total > 2000 ? 0 : 99;
+
+    root.innerHTML = `
+      <div class="cart-layout">
+        <div class="auth-card" style="max-width:none;padding:32px;">
+          <h2>Delivery Address</h2>
+          <p class="auth-sub">Order edhu vaikkanumo andha address details fill pannunga.</p>
+          <div class="form-msg" id="form-msg"></div>
+          <form id="delivery-form" novalidate>
+            <div class="field">
+              <label for="fullname">Full Name</label>
+              <input type="text" id="fullname" required value="${user.name}">
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" required value="${user.phone || ""}" placeholder="98765 43210">
+            </div>
+            <div class="field">
+              <label for="address">Address</label>
+              <textarea id="address" rows="3" required placeholder="House no, street, area"></textarea>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+              <div class="field">
+                <label for="city">City</label>
+                <input type="text" id="city" required placeholder="Madurai">
+              </div>
+              <div class="field">
+                <label for="pincode">Pincode</label>
+                <input type="text" id="pincode" required placeholder="625001">
+              </div>
+            </div>
+            <div class="field">
+              <label for="payment">Payment Method</label>
+              <select id="payment">
+                <option>Cash on Delivery</option>
+                <option>UPI</option>
+                <option>Card</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-block">Place Order — ${formatINR(total + shipping)}</button>
+          </form>
+        </div>
+
+        <div class="summary-card">
+          <h3>Order Summary</h3>
+          ${items.map(i => `
+            <div class="summary-row"><span>${i.product.name} × ${i.qty}</span><span class="mono">${formatINR(i.product.price * i.qty)}</span></div>
+          `).join("")}
+          <div class="summary-row"><span>Shipping</span><span class="mono">${shipping === 0 ? "FREE" : formatINR(shipping)}</span></div>
+          <div class="summary-row total"><span>Total</span><span>${formatINR(total + shipping)}</span></div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("delivery-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const address = {
+        fullname: document.getElementById("fullname").value,
+        phone: document.getElementById("phone").value,
+        address: document.getElementById("address").value,
+        city: document.getElementById("city").value,
+        pincode: document.getElementById("pincode").value,
+        payment: document.getElementById("payment").value,
+      };
+      const order = placeOrder(address);
+      renderConfirmation(order);
+    });
+  }
+
+  function renderConfirmation(order) {
+    root.innerHTML = `
+      <div class="confirm-box">
+        <div class="confirm-check">✓</div>
+        <h2>Order Confirmed!</h2>
+        <p style="color:var(--muted);">Unga order successfully place aachu. Order details keela irukku.</p>
+        <div class="order-card" style="text-align:left;margin-top:24px;">
+          <div class="order-head">
+            <span class="order-id mono">${order.id}</span>
+            <span class="status-pill">${order.status}</span>
+          </div>
+          ${order.items.map(i => `
+            <div class="order-line"><span>${i.name} × ${i.qty}</span><span class="mono">${formatINR(i.price * i.qty)}</span></div>
+          `).join("")}
+          <div class="order-total mono">${formatINR(order.total)}</div>
+        </div>
+        <div style="display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap;">
+          <a href="orders.html" class="btn">View My Orders</a>
+          <a href="collection.html" class="btn btn-outline">Continue Shopping</a>
+        </div>
+      </div>
+    `;
+    updateCartBadge();
+  }
+
+  renderForm();
+</script>
+</body>
+</html>
